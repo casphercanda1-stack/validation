@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dynamic Quiz App</title>-
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #6a8dff, #6cd4ff);
+        padding: 40px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .quiz-box {
+        width: 650px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.20);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .question-card {
+        background: #f3f7ff;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 16px;
+        border-left: 6px solid #6a8dff;
+        transition: 0.3s;
+    }
+
+    .question-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 10px;
+        background: #6a8dff;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #5878e0;
+        transform: scale(1.03);
+    }
+
+    #result {
+        margin-top: 20px;
+        display: none;
+        background: #e7f0ff;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    #doneBtn {
+        display: none;
+        margin-top: 15px;
+        background: #28a745;
+    }
+
+    #doneBtn:hover {
+        background: #218838;
+    }
+
+    /* Correct and wrong styles */
+    .correct {
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .wrong {
+        color: #dc3545;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h1>Dynamic Quiz</h1>
+
+    <!-- QUESTIONS 1–20 -->
+    <div class="question-card">
+        <p>1. What is the main purpose of JavaScript in web development?</p>
+        <label><input type="radio" name="q1" value="0"> A. To structure webpage content</label><br>
+        <label><input type="radio" name="q1" value="0"> B. To style webpage layout</label><br>
+        <label><input type="radio" name="q1" value="1"> C. To add interactivity and logic</label>
+    </div>
+    <div class="question-card">
+        <p>2. Who created JavaScript?</p>
+        <label><input type="radio" name="q2" value="0"> A. Tim Berners-Lee</label><br>
+        <label><input type="radio" name="q2" value="1"> B. Brendan Eich</label><br>
+        <label><input type="radio" name="q2" value="0"> C. James Gosling</label>
+    </div>
+    <div class="question-card">
+        <p>3. Which HTML tag is used to write JavaScript code?</p>
+        <label><input type="radio" name="q3" value="0"> A. &lt;javascript&gt;</label><br>
+        <label><input type="radio" name="q3" value="1"> B. &lt;script&gt;</label><br>
+        <label><input type="radio" name="q3" value="0"> C. &lt;js&gt;</label>
+    </div>
+    <div class="question-card">
+        <p>4. What is a JavaScript variable used for?</p>
+        <label><input type="radio" name="q4" value="1"> A. Storing data</label><br>
+        <label><input type="radio" name="q4" value="0"> B. Styling text</label><br>
+        <label><input type="radio" name="q4" value="0"> C. Creating HTML elements</label>
+    </div>
+    <div class="question-card">
+        <p>5. Which method is commonly used to find an HTML element by its ID?</p>
+        <label><input type="radio" name="q5" value="0"> A. querySelector()</label><br>
+        <label><input type="radio" name="q5" value="0"> B. getElement()</label><br>
+        <label><input type="radio" name="q5" value="1"> C. getElementById()</label>
+    </div>
+    <div class="question-card">
+        <p>6. What happens when document.getElementById("box").style.display = "none"; is executed?</p>
+        <label><input type="radio" name="q6" value="0"> A. The element becomes bigger</label><br>
+        <label><input type="radio" name="q6" value="1"> B. The element hides</label><br>
+        <label><input type="radio" name="q6" value="0"> C. The element changes color</label>
+    </div>
+    <div class="question-card">
+        <p>7. Where can JavaScript be placed in an HTML document?</p>
+        <label><input type="radio" name="q7" value="0"> A. Only in the &lt;head&gt;</label><br>
+        <label><input type="radio" name="q7" value="0"> B. Only in the &lt;body&gt;</label><br>
+        <label><input type="radio" name="q7" value="1"> C. In the &lt;head&gt;, &lt;body&gt;, or both</label>
+    </div>
+    <div class="question-card">
+        <p>8. What file extension is used for external JavaScript files?</p>
+        <label><input type="radio" name="q8" value="1"> A. .js</label><br>
+        <label><input type="radio" name="q8" value="0"> B. .jsc</label><br>
+        <label><input type="radio" name="q8" value="0"> C. .script</label>
+    </div>
+    <div class="question-card">
+        <p>9. What does a JavaScript function do?</p>
+        <label><input type="radio" name="q9" value="0"> A. Stores webpage styles</label><br>
+        <label><input type="radio" name="q9" value="1"> B. Executes a block of code when called</label><br>
+        <label><input type="radio" name="q9" value="0"> C. Creates a new webpage</label>
+    </div>
+    <div class="question-card">
+        <p>10. Which JavaScript output method changes the content of an HTML element?</p>
+        <label><input type="radio" name="q10" value="0"> A. console.log()</label><br>
+        <label><input type="radio" name="q10" value="0"> B. alert()</label><br>
+        <label><input type="radio" name="q10" value="1"> C. innerHTML</label>
+    </div>
+    <div class="question-card">
+        <p>11. The &lt;h1&gt; tag is used for the largest heading in HTML.</p>
+        <label><input type="radio" name="q11" value="1"> True</label><br>
+        <label><input type="radio" name="q11" value="0"> False</label>
+    </div>
+    <div class="question-card">
+        <p>12. CSS is used to add interactivity to a webpage.</p>
+        <label><input type="radio" name="q12" value="0"> True</label><br>
+        <label><input type="radio" name="q12" value="1"> False</label>
+    </div>
+    <div class="question-card">
+        <p>13. The &lt;img&gt; tag in HTML does not need a closing tag.</p>
+        <label><input type="radio" name="q13" value="1"> True</label><br>
+        <label><input type="radio" name="q13" value="0"> False</label>
+    </div>
+    <div class="question-card">
+        <p>14. JavaScript can change the content of an HTML element.</p>
+        <label><input type="radio" name="q14" value="1"> True</label><br>
+        <label><input type="radio" name="q14" value="0"> False</label>
+    </div>
+    <div class="question-card">
+        <p>15. The color property in CSS changes the background color.</p>
+        <label><input type="radio" name="q15" value="0"> True</label><br>
+        <label><input type="radio" name="q15" value="1"> False</label>
+    </div>
+    <div class="question-card">
+        <p>16. HTML stands for HyperText Markup Language.</p>
+        <label><input type="radio" name="q16" value="1"> True</label><br>
+        <label><input type="radio" name="q16" value="0"> False</label>
+    </div>
+    <div class="question-card">
+        <p>17. In CSS, classes are selected using the # symbol.</p>
+        <label><input type="radio" name="q17" value="0"> True</label><br>
+        <label><input type="radio" name="q17" value="1"> False</label>
+    </div>
+    <div class="question-card">
+        <p>18. JavaScript code can be written inside the &lt;script&gt; tag.</p>
+        <label><input type="radio" name="q18" value="1"> True</label><br>
+        <label><input type="radio" name="q18" value="0"> False</label>
+    </div>
+    <div class="question-card">
+        <p>19. The &lt;p&gt; tag is used for creating paragraphs in HTML.</p>
+        <label><input type="radio" name="q19" value="1"> True</label><br>
+        <label><input type="radio" name="q19" value="0"> False</label>
+    </div>
+    <div class="question-card">
+        <p>20. CSS stands for Cascading Style Sheets.</p>
+        <label><input type="radio" name="q20" value="1"> True</label><br>
+        <label><input type="radio" name="q20" value="0"> False</label>
+    </div>
+
+    <button id="submitBtn">Submit Quiz</button>
+    <button id="doneBtn">Done</button>
+    <div id="result"></div>
+</div>
+
+<script>
+
+// Calculate score
+function calculateScore() {
+    let score = 0;
+    for (let i = 1; i <= 20; i++) {
+        const answer = $(`input[name="q${i}"]:checked`).val();
+        if (answer === "1") score++;
+    }
+    return score;
+}
+
+// Submit button
+$("#submitBtn").click(function () {
+    const score = calculateScore();
+    $("#result").hide().text("Your Score: " + score + "/20").fadeIn(500);
+    $("#doneBtn").fadeIn(500);
+
+    // Show correct/wrong answers
+    for (let i = 1; i <= 20; i++) {
+        const name = `q${i}`;
+        $(`input[name=${name}]`).each(function() {
+            if ($(this).val() === correctAnswers[name]) {
+                $(this).parent().addClass("correct");
+            } else if ($(this).is(":checked") && $(this).val() !== correctAnswers[name]) {
+                $(this).parent().addClass("wrong");
+            }
+        });
+    }
+});
+
+// Done button to reset quiz
+$("#doneBtn").click(function() {
+    // Clear all selections
+    $("input[type=radio]").prop("checked", false);
+    $("#result").fadeOut(300);
+    $(this).fadeOut(300);
+    $("label").removeClass("correct wrong");
+
+    // Scroll to top
+    $("html, body").animate({ scrollTop: 0 }, 500);
+});
+
+// Auto-scroll to next question when answer is selected
+$("input[type=radio]").change(function() {
+    const currentCard = $(this).closest(".question-card");
+    const nextCard = currentCard.next(".question-card");
+
+    if (nextCard.length) {
+        $("html, body").animate({
+            scrollTop: nextCard.offset().top - 20
+        }, 500);
+    } else {
+        $("html, body").animate({
+            scrollTop: $("#submitBtn").offset().top - 20
+        }, 500);
+    }
+});
+</script>
+
+</body>
+</html>
